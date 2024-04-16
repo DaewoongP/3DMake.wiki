@@ -88,7 +88,7 @@ void someFunction()
 # 상수
 
 - 코드의 안정성을 위해 상수버전 비상수버전 구분합니다.
-- **매직 넘버**(예를들어, $\pi$)같은 숫자는 상수 헤더파일(**Constants.h**)에 모아놓습니다.
+- **매직 넘버**(예를들어, $\pi$)같은 숫자는 상수 헤더파일(**Constants.h**)에 모아 놓습니다.
 - 비상수 함수와 상수 함수 간에 코드중복은 const_cast를 통해 해결합니다. (아래코드 참고)
     
     ```cpp
@@ -137,22 +137,40 @@ void someFunction()
 2. **전역 변수** : gObject
 3. **매개 변수** : _object
 4. **지역 변수** : object
-- **컨테이너** : 위의 규칙에 -s, -es를 붙인다.
+- **컨테이너** : 위의 규칙에 -s, -es를 붙입니다.
+
+# 매크로
+
+- 매크로는 **대문자**로 작성합니다.
+    
+    ```cpp
+    #define GAME GameInstance::GetInstance()
+    ```
+    
+- 매크로는 **언더바(_)**를 통해 구분합니다.
+    
+    ```cpp
+    #define TIME_DELTA GameInstance::GetInstance()->GetTimeDelta();
+    ```
+    
 
 # 자원관리
 
 - **Comptr** : 컴객체에 대해 사용합니다.
 - memory 라이브러리
-    - **shared_ptr** : 일반적인 객체에서 사용
-    - **unique_ptr** : 매니저 클래스에서 사용
-    - **weak_ptr** : 상호 참조 상황에서 사용
+    - **shared_ptr** : 일반적인 객체에서 사용합니다.
+    - **unique_ptr** : 매니저 클래스에서 사용합니다.
+    - **weak_ptr** : 상호 참조 상황에서 사용합니다.
 
 # 사용자 정의 자료형
 
 - **클래스** : 대문자로 시작하며, 대문자로 구분됩니다.
     
     ```jsx
-    class GameObject;
+    class GameObject
+    {
+    	...
+    };
     ```
     
 - **구조체** : **tag**로 시작하며 typedef를 통해 이름을 재정의합니다.
@@ -173,5 +191,9 @@ void someFunction()
     {
     	Sword,
     	Armor,
-    }
+    	...
+    };
     ```
+    
+
+#
