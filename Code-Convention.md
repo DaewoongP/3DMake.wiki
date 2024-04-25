@@ -32,7 +32,22 @@
     };
     ```
     
-- **비멤버 클래스 함수** : 프로젝트의 규모가 작으므로 전역 함수를 사용합니다.
+- 엔진과 클라이언트는 네임 스페이스 범위를 가집니다
+    
+    ```cpp
+    // Engine 프로젝트
+    namepsace Engine
+    {
+    
+    }
+    
+    // Client 프로젝트
+    namespace Client
+    {
+    
+    }
+    ```
+    
 
 # 주석 스타일
 
@@ -196,4 +211,50 @@ void someFunction()
     ```
     
 
-#
+# 클래스 선언 순서
+
+- 위에서부터 아래로.
+    1. 생성자
+    2. 복사생성자
+    3. 복사대입연산
+    4. 소멸자
+    5. 연산자 오버로딩
+    6. public 함수
+    7. public 변수
+        1. public 변수 일반적으로 허용하지 않는다.
+        2. 예외적으로 static 변수는 public을 허용한다.
+    8. protected 함수
+    9. protected 변수
+    10. private 함수
+    11. private 변수
+
+```cpp
+class Vec3
+{
+public:
+	Vec3();
+	Vec3(const Foo& _rhs);
+	Vec3& operator=(const Foo& _rhs);
+	~Vec3();
+	
+	Vec3 operator+(const Vec3& lhs, const Vec3& rhs) friend;
+		
+public:
+	void Foo() const;
+	
+public:
+	static Vec3 XUnit;	
+	
+protected:
+	virtual void Boo();
+	
+protected:
+	float x, y, z;
+	
+private:
+	void Bar();
+	
+private:
+	float w;	
+}
+```
